@@ -11,7 +11,7 @@ Our work consists of two major components: (1) the Cache Coherence Traffic Analy
 -------------------------------------------------------------------------------------------------------------
 
 These directories follow the structure of Gem5 to make it more convenient for users to implement our design.
-Revise the codes in the src folder of Gem5 to integrate the CCTA tool for capturing metrics.
+Revise the codes in the src folder of Gem5 to integrate the CCTA tool （https://github.com/ntuliuteam/CCTA） for capturing metrics.
 For the routing, run the drl_Qlearning_wu2.py by using python configs/main/drl_Qlearning_wu2.py. 
 
 
