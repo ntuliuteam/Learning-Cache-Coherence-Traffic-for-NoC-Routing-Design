@@ -36,5 +36,5 @@ Contributors: Guochu Xiong, Xiangzhong Luo and Weichen Liu.
 
 If you have any comments, questions, or suggestions please create an issue on github or contact us via email.
 
-Guochu Xiong<guochu [DOT] xiong [AT] ntu [DOT] edu [DOT] sg>
+Guochu Xiong<guochu001 [AT] e [DOT] ntu [DOT] edu [DOT] sg>
 
