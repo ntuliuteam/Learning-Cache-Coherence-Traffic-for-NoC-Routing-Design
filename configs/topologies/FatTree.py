@@ -13,7 +13,7 @@ sys.path.append("/home/guochu/gem5/configs")
 from network.Network import adjacency_matrices
 ## End add
 
-# Cria uma topologia Tree com 4 diretórios, um em cada canto da topologia.
+
 class FatTree(SimpleTopology):
     description='FatTree'
 
@@ -52,7 +52,7 @@ class FatTree(SimpleTopology):
         ##end add
         
 
-        # Determina quais nodos são controladores de cache vs diretórios vs DMA
+        
         cache_nodes = []
         dir_nodes = []
         dma_nodes = []
@@ -65,8 +65,7 @@ class FatTree(SimpleTopology):
             elif node.type == 'DMA_Controller':
                 dma_nodes.append(node)
 
-        # O número de linhas deve ser <= ao número de roteadores e divisivel por ele.
-        # O número de diretórios deve ser igual a 4.
+   
         assert(num_rows > 0 and num_rows <= num_routers)
         assert(len(dir_nodes) == 4)
 
@@ -85,7 +84,7 @@ class FatTree(SimpleTopology):
         # Contador de ID's para gerar ID's únicos das ligações.
         link_count = 0
 
-        # Conecta cada nodo ao seu roteador apropriado
+      
         ext_links = []
         #print("Conectando os nodes aos roteadores\n")
         for (i, n) in enumerate(cache_nodes):
@@ -96,32 +95,32 @@ class FatTree(SimpleTopology):
                                     latency = link_latency))
             link_count += 1
 
-        # Conecta os diretórios aos 4 "cantos" : 1 no inicio, 1 no fim, 2 no centro.
-        #print("Diretorio 1 ligado ao roteador " + str(num_routers - (options.num_cpus / cpu_per_router)))
+      
+    
         ext_links.append(ExtLink(link_id=link_count, ext_node=dir_nodes[0],
                                 int_node=routers[num_routers - (options.num_cpus // cpu_per_router)],
                                 latency = link_latency))
         link_count += 1
 
-        #print("Diretorio 2 ligado ao roteador " + str((num_routers - 2**(height-2)) - 1))
+      
         ext_links.append(ExtLink(link_id=link_count, ext_node=dir_nodes[1],
                                 int_node=routers[(num_routers - 2**(height-2)) - 1],
                                 latency = link_latency))
         link_count += 1
 
-        #print("Diretorio 3 ligado ao roteador " + str(num_routers - 2**(height-2)))
+        
         ext_links.append(ExtLink(link_id=link_count, ext_node=dir_nodes[2],
                                 int_node=routers[(num_routers - 2**(height-2))],
                                 latency = link_latency))
         link_count += 1
 
-        #print("Diretorio 4 ligado ao roteador " + str(num_routers - 1))
+        
         ext_links.append(ExtLink(link_id=link_count, ext_node=dir_nodes[3],
                                 int_node=routers[num_routers - 1],
                                 latency = link_latency))
         link_count += 1
 
-        # Conecta os nodos de DMA ao roteador 0. These should only be DMA nodes.
+        
         for (i, node) in enumerate(dma_nodes):
             assert(node.type == 'DMA_Controller')
             ext_links.append(ExtLink(link_id=link_count, ext_node=node,
@@ -130,8 +129,8 @@ class FatTree(SimpleTopology):
 
         network.ext_links = ext_links
 
-        # Cria as conexões entre os roteadores em Butterfly
-        #print("\nConectando os roteadores entre eles")
+ 
+    
         int_links = []
         _out = 0
         fatness = height - 1
