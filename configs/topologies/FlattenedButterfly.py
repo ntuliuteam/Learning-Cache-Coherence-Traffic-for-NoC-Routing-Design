@@ -1,6 +1,8 @@
+# Authors: Mayank Parasar
+
 #Choosing link_weight:
-#For small networks (e.g., 4×4) ? Use "1,2".
-#For larger networks (e.g., 8×8) ? Use "1,2,3".
+#For small networks (e.g., 4Ã—4) ? Use "1,2".
+#For larger networks (e.g., 8Ã—8) ? Use "1,2,3".
 #For more complex topologies ? Use "1,2,3,4".
 
 #1st-hop (neighboring routers) ? Weight 1, 2nd-hop (further connections) ? Weight 2
