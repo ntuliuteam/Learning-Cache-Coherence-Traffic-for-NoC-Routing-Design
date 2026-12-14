@@ -1,3 +1,5 @@
+# Authors: Mayank Parasar
+
 ##this file is for FatTree, there are two link weights
 
 from m5.params import *
@@ -11,7 +13,7 @@ sys.path.append("/home/guochu/gem5/configs")
 from network.Network import adjacency_matrices
 ## End add
 
-# Cria uma topologia Tree com 4 diretórios, um em cada canto da topologia.
+# Cria uma topologia Tree com 4 diretÃ³rios, um em cada canto da topologia.
 class FatTree(SimpleTopology):
     description='FatTree'
 
@@ -50,7 +52,7 @@ class FatTree(SimpleTopology):
         ##end add
         
 
-        # Determina quais nodos são controladores de cache vs diretórios vs DMA
+        # Determina quais nodos sÃ£o controladores de cache vs diretÃ³rios vs DMA
         cache_nodes = []
         dir_nodes = []
         dma_nodes = []
@@ -63,8 +65,8 @@ class FatTree(SimpleTopology):
             elif node.type == 'DMA_Controller':
                 dma_nodes.append(node)
 
-        # O número de linhas deve ser <= ao número de roteadores e divisivel por ele.
-        # O número de diretórios deve ser igual a 4.
+        # O nÃºmero de linhas deve ser <= ao nÃºmero de roteadores e divisivel por ele.
+        # O nÃºmero de diretÃ³rios deve ser igual a 4.
         assert(num_rows > 0 and num_rows <= num_routers)
         assert(len(dir_nodes) == 4)
 
@@ -80,7 +82,7 @@ class FatTree(SimpleTopology):
         adjacency_matrices[network] = adjacency_matrix
         #end add
 
-        # Contador de ID's para gerar ID's únicos das ligações.
+        # Contador de ID's para gerar ID's Ãºnicos das ligaÃ§Ãµes.
         link_count = 0
 
         # Conecta cada nodo ao seu roteador apropriado
@@ -94,7 +96,7 @@ class FatTree(SimpleTopology):
                                     latency = link_latency))
             link_count += 1
 
-        # Conecta os diretórios aos 4 "cantos" : 1 no inicio, 1 no fim, 2 no centro.
+        # Conecta os diretÃ³rios aos 4 "cantos" : 1 no inicio, 1 no fim, 2 no centro.
         #print("Diretorio 1 ligado ao roteador " + str(num_routers - (options.num_cpus / cpu_per_router)))
         ext_links.append(ExtLink(link_id=link_count, ext_node=dir_nodes[0],
                                 int_node=routers[num_routers - (options.num_cpus // cpu_per_router)],
@@ -128,7 +130,7 @@ class FatTree(SimpleTopology):
 
         network.ext_links = ext_links
 
-        # Cria as conexões entre os roteadores em Butterfly
+        # Cria as conexÃµes entre os roteadores em Butterfly
         #print("\nConectando os roteadores entre eles")
         int_links = []
         _out = 0
