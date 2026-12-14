@@ -1,4 +1,12 @@
-# Authors: Mayank Parasar
+# Authors: Mayank Parasar （https://github.com/Mayank-Parasar/gem5-network-topologies/blob/master/FlattenedButterfly.py）
+
+# Modifications:
+# - Added configurable link weights.
+# - Added adjacency matrix construction for IP mapping.
+# - Added adjacency matrix export functionality.
+# - Modified directional link construction for topology analysis.
+#
+# Modifications by: Guochu Xiong
 
 #Choosing link_weight:
 #For small networks (e.g., 4×4) ? Use "1,2".
