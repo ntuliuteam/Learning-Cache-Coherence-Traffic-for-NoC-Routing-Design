@@ -1,4 +1,4 @@
-# Authors: Mayank Parasar
+
 
 ##this file is for FatTree, there are two link weights
 
